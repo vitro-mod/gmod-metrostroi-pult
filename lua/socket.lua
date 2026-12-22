@@ -32,6 +32,11 @@ function sck:onConnected()
 	print('VitroPult: connected to SCB server')
 	--PultDefaultCleanup()
 	self:write(handshake)
+
+	if not firstConnect then
+		WriteToSocket('FIRST')
+	end
+
 	VitroMod.Pult.Map.OnConnect()
 	--RunConsoleCommand('say','WebSocket connected to server')
 	if VitroMod.Pult.IsMaster then
@@ -47,9 +52,8 @@ function sck:onConnected()
 
 	if SendRNs then SendRNs() end
 	if Minsk and Minsk.MK then self:write('MKs_' .. util.TableToJSON(Minsk.MK.GetTableMKInfo())) end
-	if not firstConnect then
-		WriteToSocket('FIRST')
-	else
+
+	if firstConnect then
 		WriteToSocketSimple('RECON')
 	end
 
