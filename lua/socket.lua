@@ -34,7 +34,7 @@ function sck:onConnected()
 	self:write(handshake)
 
 	if not firstConnect then
-		WriteToSocket('FIRST')
+		self:write('FIRST')
 	end
 
 	VitroMod.Pult.Map.OnConnect()
@@ -162,9 +162,9 @@ startPing()
 
 function SendRCInfo(ACTIVATOR, CALLER, INFO)
 	local vname = CALLER:GetName()
-	--print(vname..'_'..INFO)
-	if rcTriggersExclude[vname] == nil then WriteToSocket(vname .. '_' .. INFO) end
-	rcTriggers[vname] = INFO == 1 and '' .. INFO or nil
+	if rcTriggersExclude[vname] ~= nil then return end
+	rcTriggers[vname] = INFO == 1 and tostring(INFO) or nil
+	WriteToSocket(vname .. '_' .. INFO)
 end
 
 hook.Add('VitroMod_Trigger_Update', 'VitroMod_socket', function(ACTIVATOR, CALLER, INFO) SendRCInfo(ACTIVATOR, CALLER, INFO) end)
